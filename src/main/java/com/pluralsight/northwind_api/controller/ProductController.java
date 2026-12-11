@@ -1,10 +1,7 @@
 package com.pluralsight.northwind_api.controller;
 
 import com.pluralsight.northwind_api.model.Product;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -38,4 +35,10 @@ public class ProductController {
         return null;
     }
 
+    @PostMapping
+    public Product addProduct(@RequestBody Product product) {
+        product.setProductId(products.size() + 1);
+        products.add(product);
+        return product;
+    }
 }
