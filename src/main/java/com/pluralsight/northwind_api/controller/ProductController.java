@@ -61,4 +61,16 @@ public class ProductController {
         }
         return null;
     }
+
+    @DeleteMapping("/{id}")
+    public void deleteProduct(@PathVariable int id) {
+        // TODO: loop with an index. When the ID matches,
+        //       products.remove(index), then return.
+        for (int i = 0; i < products.size(); i++) {
+            if (products.get(i).getProductId() == id) {
+                products.remove(i);
+                return;
+            }
+        }
+    }
 }
