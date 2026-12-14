@@ -7,6 +7,9 @@ public class Product {
     private String productName;
     private BigDecimal unitPrice;
 
+    public Product() {
+    }
+
     public Product(Integer productId, String productName, BigDecimal unitPrice) {
         this.productId = productId;
         this.productName = productName;

@@ -41,4 +41,24 @@ public class ProductController {
         products.add(product);
         return product;
     }
+
+    @PutMapping("/{id}")
+    public Product updateProduct(@PathVariable int id, @RequestBody Product changes) {
+        // TODO: loop over products. When the ID matches,
+        //       copy the name and price from changes, and return the product.
+        boolean foundAny = false;
+        for (Product product : products) {
+            if (product.getProductId() == id) {
+                product.setProductName(changes.getProductName());
+                product.setUnitPrice(changes.getUnitPrice());
+                foundAny = true;
+                return product;
+            }
+        }
+        // TODO: no match? return null
+        if (!foundAny) {
+            System.out.println("No products matching given product id, please try again.");
+        }
+        return null;
+    }
 }
