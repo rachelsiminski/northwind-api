@@ -1,6 +1,6 @@
 package com.pluralsight.northwind_api.controller;
 
-import com.pluralsight.northwind_api.model.Product;
+
 import com.pluralsight.northwind_api.model.Supplier;
 import com.pluralsight.northwind_api.service.SupplierService;
 import org.springframework.http.HttpStatus;
@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.Optional;
 
 @RestController
-@RequestMapping("/api/supplier")
+@RequestMapping("/api/suppliers")
 public class SupplierController {
     private final SupplierService supplierService;
 
