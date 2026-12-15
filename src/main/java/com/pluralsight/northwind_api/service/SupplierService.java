@@ -1,14 +1,15 @@
 package com.pluralsight.northwind_api.service;
 
-import com.pluralsight.northwind_api.model.Product;
 import com.pluralsight.northwind_api.model.Supplier;
 import com.pluralsight.northwind_api.repository.SupplierRepository;
+import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
 
 import java.util.List;
 import java.util.Optional;
 
+@Service
 public class SupplierService {
     private final SupplierRepository supplierRepository;
 
