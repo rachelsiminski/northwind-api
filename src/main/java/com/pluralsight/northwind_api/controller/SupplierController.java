@@ -1,5 +1,6 @@
 package com.pluralsight.northwind_api.controller;
 
+import com.pluralsight.northwind_api.model.Product;
 import com.pluralsight.northwind_api.model.Supplier;
 import com.pluralsight.northwind_api.service.SupplierService;
 import org.springframework.http.HttpStatus;
@@ -33,5 +34,14 @@ public class SupplierController {
     public ResponseEntity<Supplier> addSupplier(@RequestBody Supplier supplier) {
         Supplier savedSupplier = supplierService.addSupplier(supplier);
         return ResponseEntity.status(HttpStatus.CREATED).body(savedSupplier);
+    }
+
+    @PutMapping
+    public ResponseEntity<Supplier> updateSupplier(@PathVariable int id, @RequestBody Supplier supplier) {
+        if (!supplierService.supplierExists(id)) {
+            return ResponseEntity.notFound().build();
+        }
+        Supplier updatedSupplier = supplierService.updateSupplier(id, supplier);
+        return ResponseEntity.ok(updatedSupplier);
     }
 }
