@@ -36,7 +36,7 @@ public class SupplierController {
         return ResponseEntity.status(HttpStatus.CREATED).body(savedSupplier);
     }
 
-    @PutMapping
+    @PutMapping("/{id}")
     public ResponseEntity<Supplier> updateSupplier(@PathVariable int id, @RequestBody Supplier supplier) {
         if (!supplierService.supplierExists(id)) {
             return ResponseEntity.notFound().build();
