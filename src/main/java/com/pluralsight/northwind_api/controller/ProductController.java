@@ -35,21 +35,13 @@ public class ProductController {
         return ResponseEntity.status(HttpStatus.CREATED).body(savedProduct);
     }
 
-    @PutMapping("/{id}")
-    public Product updateProduct(@PathVariable int id, @RequestBody Product changes) {
-        boolean foundAny = false;
-        for (Product product : products) {
-            if (product.getProductId() == id) {
-                product.setProductName(changes.getProductName());
-                product.setUnitPrice(changes.getUnitPrice());
-                foundAny = true;
-                return product;
-            }
+    @PutMapping
+    public ResponseEntity<Product> updateProduct(@PathVariable int id, @RequestBody Product product) {
+        if (!productService.productExists(id)) {
+            return ResponseEntity.notFound().build();
         }
-        if (!foundAny) {
-            System.out.println("No products matching given product id, please try again.");
-        }
-        return null;
+        Product updatedProduct = productService.updateProduct(id, product);
+        return ResponseEntity.ok(updatedProduct);
     }
 
 //    @DeleteMapping("/{id}")
