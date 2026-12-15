@@ -1,47 +1,38 @@
 package com.pluralsight.northwind_api.controller;
 
 import com.pluralsight.northwind_api.model.Product;
-import com.pluralsight.northwind_api.repository.ProductRepository;
+import com.pluralsight.northwind_api.service.ProductService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.math.BigDecimal;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/products")
 public class ProductController {
-    private final ProductRepository productRepository;
+    private final ProductService productService;
 
-    public ProductController(ProductRepository productRepository) {
-        this.productRepository = productRepository;
+    public ProductController(ProductService productService) {
+        this.productService = productService;
     }
 
     @GetMapping("")
     public List<Product> getProducts() {
-        return productRepository.findAll();
+        return productService.getProducts();
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<Product> getProductById(@PathVariable int id) {
-        Optional<Product> product = productRepository.findById(id);
-//        if (product.isPresent()) {
-//                return ResponseEntity.ok(product.get());
-//            }
-//            return ResponseEntity.notFound().build();
-//        }
+        Optional<Product> product = productService.getProductById(id);
         return product.map(ResponseEntity::ok).orElseGet(() -> ResponseEntity.notFound().build());
     }
 
-//    @PostMapping
-//    public Product addProduct(@RequestBody Product product) {
-//        product.setProductId(products.size() + 1);
-//        products.add(product);
-//        return product;
-//    }
-//
+    @PostMapping
+    public Product addProduct(@RequestBody Product product) {
+        return null;
+    }
+
 //    @PutMapping("/{id}")
 //    public Product updateProduct(@PathVariable int id, @RequestBody Product changes) {
 //        // TODO: loop over products. When the ID matches,
