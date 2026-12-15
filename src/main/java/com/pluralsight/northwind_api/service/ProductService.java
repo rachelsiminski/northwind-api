@@ -29,7 +29,7 @@ public class ProductService {
     }
 
     public Product addProduct(@RequestBody Product product) {
-        return product;
+        return productRepository.save(product);
     }
 
     public boolean productExists(int id) {

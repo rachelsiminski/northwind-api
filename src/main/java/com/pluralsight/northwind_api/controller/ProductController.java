@@ -37,8 +37,6 @@ public class ProductController {
 
 //    @PutMapping("/{id}")
 //    public Product updateProduct(@PathVariable int id, @RequestBody Product changes) {
-//        // TODO: loop over products. When the ID matches,
-//        //       copy the name and price from changes, and return the product.
 //        boolean foundAny = false;
 //        for (Product product : products) {
 //            if (product.getProductId() == id) {
@@ -48,13 +46,12 @@ public class ProductController {
 //                return product;
 //            }
 //        }
-//        // TODO: no match? return null
 //        if (!foundAny) {
 //            System.out.println("No products matching given product id, please try again.");
 //        }
 //        return null;
 //    }
-//
+
 //    @DeleteMapping("/{id}")
 //    public void deleteProduct(@PathVariable int id) {
 //        // TODO: loop with an index. When the ID matches,
