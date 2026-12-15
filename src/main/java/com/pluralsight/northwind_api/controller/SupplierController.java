@@ -1,7 +1,7 @@
 package com.pluralsight.northwind_api.controller;
 
-import com.pluralsight.northwind_api.model.Product;
 import com.pluralsight.northwind_api.model.Supplier;
+import com.pluralsight.northwind_api.service.SupplierService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
