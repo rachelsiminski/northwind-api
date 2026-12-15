@@ -20,18 +20,28 @@ public class ProductService {
         this.productRepository = productRepository;
     }
 
-    @GetMapping("")
     public List<Product> getProducts() {
         return productRepository.findAll();
     }
 
-    @GetMapping("/{id}")
     public Optional<Product> getProductById(@PathVariable int id) {
         return productRepository.findById(id);
     }
 
-    @PostMapping
     public Product addProduct(@RequestBody Product product) {
         return product;
+    }
+
+    public boolean productExists(int id) {
+        return productRepository.existsById(id);
+    }
+
+    public Product updateProduct(int id, Product product) {
+        product.setProductId(id);
+        return productRepository.save(product);
+    }
+
+    public void deleteProduct(int id) {
+        productRepository.deleteById(id);
     }
 }
