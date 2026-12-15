@@ -30,7 +30,7 @@ public class ProductController {
 
     @PostMapping
     public Product addProduct(@RequestBody Product product) {
-        return null;
+        return productService.addProduct(product);
     }
 
 //    @PutMapping("/{id}")

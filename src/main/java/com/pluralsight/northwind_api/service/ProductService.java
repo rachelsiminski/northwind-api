@@ -32,6 +32,6 @@ public class ProductService {
 
     @PostMapping
     public Product addProduct(@RequestBody Product product) {
-        return null;
+        return product;
     }
 }
