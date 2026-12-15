@@ -44,15 +44,12 @@ public class ProductController {
         return ResponseEntity.ok(updatedProduct);
     }
 
-//    @DeleteMapping("/{id}")
-//    public void deleteProduct(@PathVariable int id) {
-//        // TODO: loop with an index. When the ID matches,
-//        //       products.remove(index), then return.
-//        for (int i = 0; i < products.size(); i++) {
-//            if (products.get(i).getProductId() == id) {
-//                products.remove(i);
-//                return;
-//            }
-//        }
-//    }
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Product> deleteProduct(@PathVariable int id) {
+        if (!productService.productExists(id)) {
+            return ResponseEntity.notFound().build();
+        }
+        productService.deleteProduct(id);
+        return ResponseEntity.noContent().build();
+    }
 }

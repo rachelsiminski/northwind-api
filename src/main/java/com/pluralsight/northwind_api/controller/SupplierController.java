@@ -44,4 +44,13 @@ public class SupplierController {
         Supplier updatedSupplier = supplierService.updateSupplier(id, supplier);
         return ResponseEntity.ok(updatedSupplier);
     }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Supplier> deleteSupplier(@PathVariable int id) {
+        if (!supplierService.supplierExists(id)) {
+            return ResponseEntity.notFound().build();
+        }
+        supplierService.deleteSupplier(id);
+        return ResponseEntity.noContent().build();
+    }
 }
