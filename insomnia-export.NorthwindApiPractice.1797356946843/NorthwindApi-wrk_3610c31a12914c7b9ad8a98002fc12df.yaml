@@ -1,0 +1,104 @@
+type: collection.insomnia.rest/5.0
+schema_version: "5.1"
+name: NorthwindApi
+meta:
+  id: wrk_3610c31a12914c7b9ad8a98002fc12df
+  created: 1797024976496
+  modified: 1797024976496
+  description: ""
+collection:
+  - url: localhost:8080/api/products
+    name: NW Get Products
+    meta:
+      id: req_aa5f985d6e364dfdab7e78dbcdb0b882
+      created: 1797024980987
+      modified: 1797356734564
+      isPrivate: false
+      description: ""
+      sortKey: -1797024980987
+    method: GET
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: localhost:8080/api/products
+    name: NW Post New Product
+    meta:
+      id: req_b4fecf1add76401d889c0057cc0e0524
+      created: 1797025026602
+      modified: 1797356834732
+      isPrivate: false
+      description: ""
+      sortKey: -1797017118753.5
+    method: POST
+    body:
+      mimeType: application/json
+      text: |-
+        {
+        	"productName": "Oolong",
+        	"unitPrice": 15.0000
+        }
+    headers:
+      - name: Content-Type
+        value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: localhost:8080/api/products/1
+    name: NW Get One Product
+    meta:
+      id: req_47802b1be1b94d87bd76cccc2b77a89b
+      created: 1797356723928
+      modified: 1797356801068
+      isPrivate: false
+      description: ""
+      sortKey: -1797021049870.25
+    method: GET
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: localhost:8080/api/products/999
+    name: NW Get Product 999
+    meta:
+      id: req_0822d7b7731c410aac8c6e3ca82ae3b9
+      created: 1797356884736
+      modified: 1797356889634
+      isPrivate: false
+      description: ""
+      sortKey: -1797019084311.875
+    method: GET
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_f988b0e0c2878cba96e3ed96c65d173623ff0220
+    created: 1797024976537
+    modified: 1797024976537
+environments:
+  name: Base Environment
+  meta:
+    id: env_f988b0e0c2878cba96e3ed96c65d173623ff0220
+    created: 1797024976508
+    modified: 1797024976508
+    isPrivate: false

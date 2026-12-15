@@ -17,6 +17,10 @@ public class Product {
     @Column(name = "UnitPrice")
     private BigDecimal unitPrice;
 
+    public Product() {
+
+    }
+
     public Product(Integer productId, String productName, BigDecimal unitPrice) {
         this.productId = productId;
         this.productName = productName;
