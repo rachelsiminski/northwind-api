@@ -1,5 +1,6 @@
 package com.pluralsight.northwind_api.service;
 
+import com.pluralsight.northwind_api.model.Product;
 import com.pluralsight.northwind_api.model.Supplier;
 import com.pluralsight.northwind_api.repository.SupplierRepository;
 import org.springframework.stereotype.Service;
@@ -40,5 +41,9 @@ public class SupplierService {
 
     public void deleteSupplier(int id) {
         supplierRepository.deleteById(id);
+    }
+
+    public List<Supplier> searchByName(String supplierName) {
+        return supplierRepository.findBySupplierNameContainingIgnoreCase(supplierName);
     }
 }

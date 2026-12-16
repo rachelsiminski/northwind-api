@@ -42,5 +42,7 @@ public class ProductService {
         productRepository.deleteById(id);
     }
 
-    public //search by productname
+    public List<Product> searchByName(String productName) {
+        return productRepository.findByProductNameContainingIgnoreCase(productName);
+    }
 }
