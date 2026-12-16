@@ -53,4 +53,10 @@ public class SupplierController {
         supplierService.deleteSupplier(id);
         return ResponseEntity.noContent().build();
     }
+
+    @GetMapping("/search")
+    public List<Supplier> searchSuppliers(@RequestParam String supplierName) {
+        return supplierService.searchByName(supplierName);
+    }
+
 }

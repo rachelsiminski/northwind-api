@@ -52,4 +52,9 @@ public class ProductController {
         productService.deleteProduct(id);
         return ResponseEntity.noContent().build();
     }
+
+    @GetMapping("/search")
+    public List<Product> searchProducts(@RequestParam String productName) {
+        return productService.searchProducts(productName);
+    }
 }

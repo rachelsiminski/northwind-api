@@ -1,0 +1,395 @@
+type: collection.insomnia.rest/5.0
+schema_version: "5.1"
+name: NorthwindApi
+meta:
+  id: wrk_3610c31a12914c7b9ad8a98002fc12df
+  created: 1797024976496
+  modified: 1797024976496
+  description: ""
+collection:
+  - name: Products
+    meta:
+      id: fld_01a6a1c295574cdb9a877a0f01bcad0c
+      created: 1797363380698
+      modified: 1797363380698
+      sortKey: -1797363380698
+      description: ""
+    children:
+      - url: localhost:8080/api/products
+        name: Get Products
+        meta:
+          id: req_aa5f985d6e364dfdab7e78dbcdb0b882
+          created: 1797024980987
+          modified: 1797366117440
+          isPrivate: false
+          description: ""
+          sortKey: -1797363384226
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: localhost:8080/api/products
+        name: Post New Product
+        meta:
+          id: req_b4fecf1add76401d889c0057cc0e0524
+          created: 1797025026602
+          modified: 1797364610616
+          isPrivate: false
+          description: ""
+          sortKey: -1797363383926
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            	"productName": "Oolong",
+            	"unitPrice": 15.0000
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: localhost:8080/api/products/1
+        name: Get One Product
+        meta:
+          id: req_47802b1be1b94d87bd76cccc2b77a89b
+          created: 1797356723928
+          modified: 1797364632385
+          isPrivate: false
+          description: ""
+          sortKey: -1797363384126
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: localhost:8080/api/products/999
+        name: Get Product 999
+        meta:
+          id: req_0822d7b7731c410aac8c6e3ca82ae3b9
+          created: 1797356884736
+          modified: 1797364627412
+          isPrivate: false
+          description: ""
+          sortKey: -1797363384076
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: localhost:8080/api/products/82
+        name: Put Product Pass
+        meta:
+          id: req_e8097998fd18401d84493561b17de94a
+          created: 1797364604607
+          modified: 1797366755244
+          isPrivate: false
+          description: ""
+          sortKey: -1797186320223
+        method: PUT
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            	"productName": "Peach Oolong",
+            	"unitPrice": 14.0000
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: localhost:8080/api/products/82
+        name: Delete Product Pass
+        meta:
+          id: req_1c4c83c5970c451dab79e280a8239246
+          created: 1797364689012
+          modified: 1797366770847
+          isPrivate: false
+          description: ""
+          sortKey: -1797186320123
+        method: DELETE
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: localhost:8080/api/products/999
+        name: Put Product Fail
+        meta:
+          id: req_a91feffe3b9c45739d1ec117a7825169
+          created: 1797365321119
+          modified: 1797365337280
+          isPrivate: false
+          description: ""
+          sortKey: -1797186320173
+        method: PUT
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            	"productName": "Peach Oolong",
+            	"unitPrice": 14.0000
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: localhost:8080/api/products/999
+        name: Delete Product Fail
+        meta:
+          id: req_6174bc0486f0493aa8f21c743d53e83f
+          created: 1797365359216
+          modified: 1797365369498
+          isPrivate: false
+          description: ""
+          sortKey: -1797097788321.5
+        method: DELETE
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: Suppliers
+    meta:
+      id: fld_6c361c51be8f4772bb76445fb0fba13b
+      created: 1797364711824
+      modified: 1797364711824
+      sortKey: -1797363380648
+      description: ""
+    children:
+      - url: localhost:8080/api/suppliers
+        name: Get Supplier
+        meta:
+          id: req_40c2f2b2c20b40a3a2ad9669efbfaf90
+          created: 1797364711824
+          modified: 1797366845976
+          isPrivate: false
+          description: ""
+          sortKey: -1797363384226
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: localhost:8080/api/suppliers/33
+        name: Put Supplier Pass
+        meta:
+          id: req_79576b996232489d8f0fabd91b10934c
+          created: 1797364711824
+          modified: 1797368174320
+          isPrivate: false
+          description: ""
+          sortKey: -1797186320223
+        method: PUT
+        body:
+          mimeType: application/json
+          text: |-
+            	{
+            		"companyName": "Fabled Cables",
+            		"contactName": "Aaron Jammes",
+            		"city": "Austin",
+            		"country": "USA",
+            		"phone": "(512) 000-0000"
+            	}
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: localhost:8080/api/suppliers/34
+        name: Delete Supplier Pass
+        meta:
+          id: req_8615b5d6d1c047c3b43972040569ee64
+          created: 1797364711824
+          modified: 1797368222477
+          isPrivate: false
+          description: ""
+          sortKey: -1797186320123
+        method: DELETE
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: localhost:8080/api/suppliers/999
+        name: Get Supplier 999 Fail
+        meta:
+          id: req_93652e811e1e4e0aa49f748d10e98806
+          created: 1797364711824
+          modified: 1797366924188
+          isPrivate: false
+          description: ""
+          sortKey: -1797363384076
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: localhost:8080/api/suppliers
+        name: Post New Product
+        meta:
+          id: req_b9c3d87e6a36424786db746ce9e4f80e
+          created: 1797364711824
+          modified: 1797368000835
+          isPrivate: false
+          description: ""
+          sortKey: -1797363383926
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            	"companyName": "TEST",
+            	"contactName": "ATEST",
+            	"city": "Austin",
+            	"country": "USA",
+            	"phone": "(512) 000-0000"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: localhost:8080/api/suppliers/1
+        name: Get One Supplier Pass
+        meta:
+          id: req_bd489dee2767432dbf9fbed79359862d
+          created: 1797364711824
+          modified: 1797366909452
+          isPrivate: false
+          description: ""
+          sortKey: -1797363384126
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: localhost:8080/api/suppliers/999
+        name: Put Supplier Fail
+        meta:
+          id: req_2608b4e2a7014382b0636202102d7cc4
+          created: 1797368164963
+          modified: 1797368190868
+          isPrivate: false
+          description: ""
+          sortKey: -1797186320198
+        method: PUT
+        body:
+          mimeType: application/json
+          text: |-
+            	{
+            		"companyName": "Fabled Cables",
+            		"contactName": "Aaron Jammes",
+            		"city": "Austin",
+            		"country": "USA",
+            		"phone": "(512) 000-0000"
+            	}
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: localhost:8080/api/suppliers/999
+        name: Delete Supplier Fail
+        meta:
+          id: req_6f00915dfbbc4de49f12543ff7b4fe58
+          created: 1797368277432
+          modified: 1797368282086
+          isPrivate: false
+          description: ""
+          sortKey: -1797142054222.25
+        method: DELETE
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_f988b0e0c2878cba96e3ed96c65d173623ff0220
+    created: 1797024976537
+    modified: 1797024976537
+environments:
+  name: Base Environment
+  meta:
+    id: env_f988b0e0c2878cba96e3ed96c65d173623ff0220
+    created: 1797024976508
+    modified: 1797024976508
+    isPrivate: false

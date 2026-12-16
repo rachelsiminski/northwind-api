@@ -41,4 +41,6 @@ public class ProductService {
     public void deleteProduct(int id) {
         productRepository.deleteById(id);
     }
+
+    public //search by productname
 }
