@@ -43,7 +43,7 @@ public class SupplierService {
         supplierRepository.deleteById(id);
     }
 
-    public List<Supplier> searchByName(String supplierName) {
-        return supplierRepository.findBySupplierNameContainingIgnoreCase(supplierName);
+    public List<Supplier> searchByName(String companyName) {
+        return supplierRepository.findBySupplierNameContainingIgnoreCase(companyName);
     }
 }
