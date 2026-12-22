@@ -18,7 +18,7 @@ public class ProductService {
     }
 
     public List<Product> getProducts() {
-        return productRepository.findAll();
+        return productRepository.findAllWithCategory();
     }
 
     public Optional<Product> getProductById(@PathVariable int id) {
