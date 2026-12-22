@@ -189,6 +189,75 @@ collection:
             send: true
             store: true
           rebuildPath: true
+      - url: localhost:8080/api/products/search
+        name: Search Product By Name
+        meta:
+          id: req_d52cb3efb93c484cbe84d56838a75f00
+          created: 1797435431557
+          modified: 1797436061851
+          isPrivate: false
+          description: ""
+          sortKey: -1797363384001
+        method: GET
+        parameters:
+          - name: productName
+            value: Chang
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: localhost:8080/api/products/category/2
+        name: Search Product By Category ID
+        meta:
+          id: req_035107d61d604e4398e4c9526bf46178
+          created: 1797904728393
+          modified: 1797904737898
+          isPrivate: false
+          description: ""
+          sortKey: -1797363383963.5
+        method: GET
+        parameters:
+          - name: productName
+            value: Chang
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: localhost:8080/api/products/category/99
+        name: Search Product By Category ID FAIL
+        meta:
+          id: req_8cd4813b94c94a91a6e2dcb2940308cc
+          created: 1797904765043
+          modified: 1797904768119
+          isPrivate: false
+          description: ""
+          sortKey: -1797363383944.75
+        method: GET
+        parameters:
+          - name: productName
+            value: Chang
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
   - name: Suppliers
     meta:
       id: fld_6c361c51be8f4772bb76445fb0fba13b
@@ -198,11 +267,11 @@ collection:
       description: ""
     children:
       - url: localhost:8080/api/suppliers
-        name: Get Supplier
+        name: Get Suppliers
         meta:
           id: req_40c2f2b2c20b40a3a2ad9669efbfaf90
           created: 1797364711824
-          modified: 1797366845976
+          modified: 1797436083939
           isPrivate: false
           description: ""
           sortKey: -1797363384226
@@ -372,6 +441,29 @@ collection:
           description: ""
           sortKey: -1797142054222.25
         method: DELETE
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: localhost:8080/api/suppliers/search
+        name: Search Suppliers by Company Name
+        meta:
+          id: req_1e196a0e67534b75bc9ebf8c2a8cb1e4
+          created: 1797436120270
+          modified: 1797436594289
+          isPrivate: false
+          description: ""
+          sortKey: -1797363384038.5
+        method: GET
+        parameters:
+          - name: companyName
+            value: Tokyo
+            description: ""
+            disabled: false
         settings:
           renderRequestBody: true
           encodeUrl: true
