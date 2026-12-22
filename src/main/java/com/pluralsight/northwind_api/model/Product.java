@@ -17,6 +17,12 @@ public class Product {
     @Column(name = "UnitPrice")
     private BigDecimal unitPrice;
 
+    @Column(name = "CategoryID")
+    private Integer categoryid;
+
+    @Column(name = "UnitsInStock")
+    private Integer unitsInStock;
+
     public Product() {
 
     }
