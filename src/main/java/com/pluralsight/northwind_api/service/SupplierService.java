@@ -44,6 +44,6 @@ public class SupplierService {
     }
 
     public List<Supplier> searchByName(String companyName) {
-        return supplierRepository.findBySupplierNameContainingIgnoreCase(companyName);
+        return supplierRepository.findByCompanyNameContainingIgnoreCase(companyName);
     }
 }
