@@ -2,6 +2,7 @@
 package com.pluralsight.northwind_api.controller;
 
 import com.pluralsight.northwind_api.model.Order;
+import com.pluralsight.northwind_api.model.OrderDetail;
 import com.pluralsight.northwind_api.service.OrderService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -51,6 +52,17 @@ public class OrderController {
     @GetMapping("/employee/{employeeId}")
     public List<Order> getOrdersByEmployee(@PathVariable int employeeId) {
         return orderService.getOrdersByEmployee(employeeId);
+    }
+
+    @GetMapping("/{id}/details")
+    public ResponseEntity<List<OrderDetail>> getOrderDetails(@PathVariable int id)
+    {
+        if (!orderService.orderExists(id))
+        {
+            return ResponseEntity.notFound().build();
+        }
+
+        return ResponseEntity.ok(orderService.getOrderDetails(id));
     }
 
     @PostMapping
