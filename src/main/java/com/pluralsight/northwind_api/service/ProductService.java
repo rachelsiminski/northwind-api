@@ -21,11 +21,11 @@ public class ProductService {
         return productRepository.findAllWithCategory();
     }
 
-    public Optional<Product> getProductById(@PathVariable int id) {
+    public Optional<Product> getProductById(int id) {
         return productRepository.findById(id);
     }
 
-    public Product addProduct(@RequestBody Product product) {
+    public Product addProduct(Product product) {
         return productRepository.save(product);
     }
 
