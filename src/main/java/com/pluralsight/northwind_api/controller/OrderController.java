@@ -5,6 +5,7 @@ import com.pluralsight.northwind_api.model.Order;
 import com.pluralsight.northwind_api.service.OrderService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -53,12 +54,14 @@ public class OrderController {
     }
 
     @PostMapping
+    @PreAuthorize("hasRole('ROLE_ADMIN')")
     public ResponseEntity<Order> addOrder(@RequestBody Order order) {
         Order newOrder = orderService.addOrder(order);
         return ResponseEntity.status(HttpStatus.CREATED).body(newOrder);
     }
 
     @PutMapping("/{id}")
+    @PreAuthorize("hasRole('ROLE_ADMIN')")
     public ResponseEntity<Order> updateOrder(@PathVariable int id, @RequestBody Order order) {
         if (!orderService.orderExists(id)) {
             return ResponseEntity.notFound().build();
@@ -68,6 +71,7 @@ public class OrderController {
     }
 
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasRole('ROLE_ADMIN')")
     public ResponseEntity<Void> deleteOrder(@PathVariable int id) {
         if (!orderService.orderExists(id)) {
             return ResponseEntity.notFound().build();
